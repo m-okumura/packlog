@@ -1,0 +1,17 @@
+{
+  "name": "packlog-cli",
+  "version": "2.0.0",
+  "description": "Command-line client and MCP server for Packlog.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "packlog": "dist/packlog.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
