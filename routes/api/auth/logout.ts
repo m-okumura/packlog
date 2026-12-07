@@ -1,14 +1,18 @@
 import { defineHandler } from 'void';
+import { recordAuditLog } from '#server/audit.ts';
 import { sessionCookieHeader, sha256Hex } from '#server/auth.ts';
 import { apiContext } from '#server/context.ts';
 import { json, parseCookies } from '#server/http.ts';
 
 export const POST = defineHandler(async (c) => {
-  const { request, env } = apiContext(c);
+  const { request, env, user } = apiContext(c);
   const cookies = parseCookies(request);
   if (cookies.packlog_session) {
     const tokenHash = await sha256Hex(cookies.packlog_session);
-    await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run();
+    const res = await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run();
+    if (user && res.meta.changes) {
+      await recordAuditLog(env.DB, { user, action: 'ログアウト', category: 'auth', target: user.email, request });
+    }
   }
   return json({ ok: true }, 200, { 'Set-Cookie': sessionCookieHeader('', 0) });
 });
