@@ -6,6 +6,8 @@ Cloudflare Workers + D1 + R2 のみで完結する軽量構成を採用し、**�
 
 Backlog の見た目・操作感・全主要機能を忠実に再現しつつ、**自分の GitHub リポジトリ連携** と **Backlog データ移行 Chrome 拡張機能（Manifest V3）** を同梱しています。
 
+[![Packlog デモ動画（36秒）](docs/media/packlog-demo-poster.jpg)](docs/media/packlog-demo.mp4)
+
 ---
 
 ## 主な機能（Backlog 互換デザイン＆機能）
